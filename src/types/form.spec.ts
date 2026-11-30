@@ -1,6 +1,7 @@
 import { describe, expectTypeOf, it } from 'vitest';
 import type {
   ConditionRule,
+  Form,
   FormSchema,
   PetitionAction,
   QuestionElement,
@@ -24,5 +25,6 @@ describe('contrat form', () => {
     expectTypeOf<NonNullable<PetitionAction['recipients']>['fixed_assembly']>().toEqualTypeOf<
       { name: string } | null | undefined
     >();
+    expectTypeOf<Form['prefab_form_id']>().toEqualTypeOf<number | null | undefined>();
   });
 });

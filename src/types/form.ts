@@ -248,7 +248,7 @@ export type FormSchema = {
 /** Formulaire complet renvoyé par `FormResource`. */
 export type Form = FormSchema & {
   organization_id: number;
-  prefab_form_id?: number;
+  prefab_form_id?: number | null;
   created_by?: number | null;
   updated_by?: number | null;
   created_at: string;

@@ -1,6 +1,6 @@
 {
   "name": "@studio-printemps/wettigo",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "Contrats TypeScript partagés de la plateforme Massif.",
   "type": "module",
