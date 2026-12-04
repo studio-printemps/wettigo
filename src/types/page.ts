@@ -9,6 +9,25 @@ export type PageStatus = 'draft' | 'published' | 'archived';
 /** Mode de diffusion d'une page (`PageDelivery` côté eastmain). */
 export type PageDelivery = 'hosted' | 'headless';
 
+/** Famille de layout d'une page (`Layout::FAMILIES` côté eastmain). */
+export type PageFamily = 'petition' | 'proposition' | 'candidate' | 'event' | 'survey' | 'form';
+
+/**
+ * Page épinglée telle que renvoyée par `PinnedPageResource`.
+ * `id` est celui de la **page** (pas de l'enregistrement d'épinglage).
+ */
+export type PinnedPage = {
+  id: number;
+  name: string;
+  title: string | null;
+  slug: string;
+  status: PageStatus;
+  layout: Layout;
+  family: PageFamily;
+  position: number;
+  pinned_at: string | null;
+};
+
 /** Attribution Unsplash d'une image de bannière (`PublicPageResource`). */
 export type UnsplashAttribution = {
   photographer_name: string;
@@ -99,6 +118,7 @@ export type Page = {
   submissions_count?: number;
   views_count?: number;
   conversion_rate?: number;
+  is_pinned: boolean;
   form?: Form;
 };
 
