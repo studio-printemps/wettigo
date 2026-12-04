@@ -96,6 +96,6 @@ Un contrat partagé se modifie **ici d'abord**, jamais dans une seule app :
 - **Référence des contrats** : les ressources Laravel d'eastmain ([`../eastmain/app/Http/Resources`](../eastmain/app/Http/Resources)). Deux apps d'accord entre elles peuvent avoir tort toutes les deux.
 - **Invariants** :
   - `./types` reste `import type` seulement (rien au runtime) ; `./lib` ne contient que de la logique pure sans DOM, Vue, Nuxt, Lucide ni réseau ;
-  - pas de `dist` ni d'étape de build : les apps transpilen et compilent les sources (`build.transpile: ['@studio-printemps/wettigo']` dans Nuxt/ungava) ;
+  - pas de `dist` ni d'étape de build : les apps transpilent et compilent les sources (`build.transpile: ['@studio-printemps/wettigo']` dans Nuxt/ungava) ;
   - ungava récupère le paquet par archive HTTPS (son image de build n'a pas git) : le dépôt doit rester public.
 - **Dépôts frères** : [`eastmain`](../eastmain) (API Laravel) · [`nemiscau`](../nemiscau) (CMS Vue) · [`ungava`](../ungava) (pages publiques Nuxt) · [`la-rupert`](../la-rupert) (marketing & docs Nuxt) · [`yapeitso`](../yapeitso) (console admin Nuxt) · [`matagami`](../matagami) (infra Traefik/VPS).
