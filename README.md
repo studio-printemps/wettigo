@@ -5,7 +5,7 @@
 
 > *Toponyme jamésien — Le lac Wettigo, voisin du lac Nemiscau. Son nom évoque un portage entre les deux lacs, comme ce dépôt fait passer les contrats d'une app à l'autre, et une créature légendaire.*
 
-Contrats d'API TypeScript partagés de Massif : la forme des réponses d'[`eastmain`](../eastmain), consommée par [`nemiscau`](../nemiscau) (CMS), [`ungava`](../ungava) (pages publiques) et [`yapeitso`](../yapeitso) (console admin). Le paquet exporte ses sources `.ts` telles quelles, sans étape de compilation, et ne contient que des types (`import type`).
+Contrats d'API TypeScript et logique pure partagée de Massif : la forme des réponses d'[`eastmain`](../eastmain) et les fonctions pures sans DOM partagées entre [`nemiscau`](../nemiscau) (CMS), [`ungava`](../ungava) (pages publiques) et [`yapeitso`](../yapeitso) (console admin). Le paquet exporte ses sources `.ts` telles quelles, sans étape de compilation (`./types` en `import type` uniquement, `./lib` pour la logique exécutable).
 
 ---
 
@@ -24,7 +24,8 @@ Contrats d'API TypeScript partagés de Massif : la forme des réponses d'[`eastm
 
 ```text
 wettigo/
-├── package.json             # Export unique : `./types` → src/types/index.ts
+├── package.json             # Exports : `./types` → src/types/index.ts, `./lib` → src/lib/index.ts
+├── src/lib/                 # Logique pure partagée (cadrage bannière, largeurs, affichage layout, icônes)
 └── src/types/
     ├── index.ts             # Réexporte tous les domaines
     ├── api.ts               # Enveloppe JSON `APIResource<T>`
@@ -41,7 +42,7 @@ wettigo/
 
 Chaque domaine a son `*.spec.ts`, qui fige les points tranchés du contrat (ex. `Layout` sans `donation`, `Plan.is_featured` requis).
 
-Ce qui **n'entre pas** ici : les types propres à une app (`UngavaLayout` et les formes `Rendered*` d'ungava, les `Admin*` de yapeitso), la logique et les composants.
+Ce qui **n'entre pas** ici : les types propres à une app (`UngavaLayout` et les formes `Rendered*` d'ungava, les `Admin*` de yapeitso), les composants et le DOM (Vue, Nuxt, Lucide).
 
 ---
 
@@ -57,6 +58,7 @@ Ce qui **n'entre pas** ici : les types propres à une app (`UngavaLayout` et les
 
 ```ts
 import type { FormSchema, Layout, Organization, Page } from '@studio-printemps/wettigo/types';
+import { fieldWidthClass, layoutDefaultDisplay } from '@studio-printemps/wettigo/lib';
 ```
 
 Importer directement depuis `@studio-printemps/wettigo/types`, jamais par une réexportation depuis le `models.ts` d'une app : l'origine du type doit rester visible.
@@ -93,7 +95,7 @@ Un contrat partagé se modifie **ici d'abord**, jamais dans une seule app :
 
 - **Référence des contrats** : les ressources Laravel d'eastmain ([`../eastmain/app/Http/Resources`](../eastmain/app/Http/Resources)). Deux apps d'accord entre elles peuvent avoir tort toutes les deux.
 - **Invariants** :
-  - aucun `import` de valeur, aucun code exécutable : `import type` seulement, rien ne doit passer au runtime ;
-  - pas de `dist` ni d'étape de build : les apps compilent les sources ;
+  - `./types` reste `import type` seulement (rien au runtime) ; `./lib` ne contient que de la logique pure sans DOM, Vue, Nuxt, Lucide ni réseau ;
+  - pas de `dist` ni d'étape de build : les apps transpilen et compilent les sources (`build.transpile: ['@studio-printemps/wettigo']` dans Nuxt/ungava) ;
   - ungava récupère le paquet par archive HTTPS (son image de build n'a pas git) : le dépôt doit rester public.
 - **Dépôts frères** : [`eastmain`](../eastmain) (API Laravel) · [`nemiscau`](../nemiscau) (CMS Vue) · [`ungava`](../ungava) (pages publiques Nuxt) · [`la-rupert`](../la-rupert) (marketing & docs Nuxt) · [`yapeitso`](../yapeitso) (console admin Nuxt) · [`matagami`](../matagami) (infra Traefik/VPS).
