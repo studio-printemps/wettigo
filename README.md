@@ -25,7 +25,7 @@ Contrats d'API TypeScript et logique pure partagée de Massif : la forme des ré
 ```text
 wettigo/
 ├── package.json             # Exports : `./types` → src/types/index.ts, `./lib` → src/lib/index.ts
-├── src/lib/                 # Logique pure partagée (cadrage bannière, largeurs, affichage layout, icônes)
+├── src/lib/                 # Logique pure partagée (cadrage bannière et logo, largeurs, affichage layout, icônes)
 └── src/types/
     ├── index.ts             # Réexporte tous les domaines
     ├── api.ts               # Enveloppe JSON `APIResource<T>`
