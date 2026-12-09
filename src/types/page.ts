@@ -120,6 +120,8 @@ export type Page = {
   deadline_on?: string | null;
   /** Tendance des soumissions réelles, présente quand la liste est demandée avec `trend=1`. */
   trend?: PageTrend;
+  /** Chiffres d'une consultation, présents quand la liste est demandée avec `survey_stats=1`. */
+  survey_stats?: SurveyListStats;
   delivery?: PageDelivery;
   intake_url?: string | null;
   intake_success_url?: string | null;
@@ -154,6 +156,25 @@ export type PageTrend = {
   week: number;
   previous_week: number;
   series: number[];
+};
+
+/** Chiffres d'une consultation dans la liste des pages (`SurveyListStats`). */
+export type SurveyListStats = {
+  question_count: number;
+  estimated_minutes: number;
+  started: number;
+  /** Soumissions réelles sur départs, `null` sans départ. */
+  completion_rate: number | null;
+  /** La question où l'on abandonne le plus, `null` sans abandon situé. */
+  drop_off: {
+    field_id: string;
+    position: number | null;
+    label: string | null;
+    count: number;
+    rate: number;
+  } | null;
+  /** Les trois thèmes qui étiquettent le plus de réponses libres. */
+  themes: { name: string; color: number; count: number }[];
 };
 
 /** Jauge d'un événement (`Page::eventRegistration`). Le mode test n'y compte pas. */

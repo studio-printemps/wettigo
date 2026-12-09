@@ -10,6 +10,7 @@ import type {
   PageTrend,
   PinnedPage,
   PublicEventRegistration,
+  SurveyListStats,
   Stats,
 } from './index';
 
@@ -51,5 +52,11 @@ describe('contrat page', () => {
     expectTypeOf<Page['deadline_on']>().toEqualTypeOf<string | null | undefined>();
     expectTypeOf<Page['trend']>().toEqualTypeOf<PageTrend | undefined>();
     expectTypeOf<PageTrend['series']>().toEqualTypeOf<number[]>();
+  });
+
+  it('expose les chiffres d’une consultation', () => {
+    expectTypeOf<Page['survey_stats']>().toEqualTypeOf<SurveyListStats | undefined>();
+    expectTypeOf<SurveyListStats['completion_rate']>().toEqualTypeOf<number | null>();
+    expectTypeOf<NonNullable<SurveyListStats['drop_off']>['position']>().toEqualTypeOf<number | null>();
   });
 });
