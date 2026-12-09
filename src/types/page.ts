@@ -116,6 +116,10 @@ export type Page = {
   event_ends_at?: string | null;
   /** Jauge de l'événement, `null` sans `layout_options.capacity`. */
   registration?: EventRegistration | null;
+  /** Échéance datée d'une pétition (AAAA-MM-JJ), recopiée de `layout_options.deadline_date`. */
+  deadline_on?: string | null;
+  /** Tendance des soumissions réelles, présente quand la liste est demandée avec `trend=1`. */
+  trend?: PageTrend;
   delivery?: PageDelivery;
   intake_url?: string | null;
   intake_success_url?: string | null;
@@ -141,6 +145,16 @@ export type NewPage = Pick<
   | 'form_id'
   | 'theme_id'
 > & { page_layout?: Layout; theme_snapshot?: Page['theme_snapshot']; blueprint?: string };
+
+/**
+ * Tendance des soumissions réelles d'une page (`PageTrends`) : trente jours UTC,
+ * du plus ancien à aujourd'hui, et les totaux des deux dernières semaines.
+ */
+export type PageTrend = {
+  week: number;
+  previous_week: number;
+  series: number[];
+};
 
 /** Jauge d'un événement (`Page::eventRegistration`). Le mode test n'y compte pas. */
 export type EventRegistration = {
