@@ -16,12 +16,19 @@ export type Themable = {
 /** Version complète de `Themable`. */
 export type OrganizationTheme = Required<Themable>;
 
+/**
+ * Cadrage du logo dans son cadre : `contain` (le logo entier, le défaut) ou
+ * `cover` (le logo couvre le cadre, rogné au besoin autour du point focal).
+ */
+export type LogoFit = 'contain' | 'cover';
+
 /** Bloc `brand` d'une organisation (`OrganizationResource` et `PublicPageResource`). */
 export type OrganizationBrand = Themable & {
   logo_url?: string;
   css_variables?: Record<string, string>;
   logo_focal_point_x?: number;
   logo_focal_point_y?: number;
+  logo_fit?: LogoFit;
 };
 
 /** Localisation d'une organisation (`OrganizationResource`). */
@@ -62,6 +69,7 @@ export type Organization = {
   logo_url?: string | null;
   logo_focal_point_x?: number | null;
   logo_focal_point_y?: number | null;
+  logo_fit?: LogoFit;
   compliance?: OrganizationCompliance;
   security?: OrganizationSecurity;
   embed_domains?: string[];

@@ -3,6 +3,12 @@ import type { TiptapDocument } from './tiptap';
 /** Mode d'un événement (`App\Enums\Layout::layoutOptionsRules`). */
 export type EventMode = 'in_person' | 'virtual' | 'hybrid';
 
+/**
+ * Ce que fait un événement une fois sa jauge (`layout_options.capacity`)
+ * atteinte : fermer les inscriptions ou les mettre en liste d'attente.
+ */
+export type EventWhenFull = 'close' | 'waitlist';
+
 /** Élément répétable avec icône Lucide (`engagements` et `elements` dans `App\Enums\Layout`). */
 export type IconListItem = {
   title: string;
