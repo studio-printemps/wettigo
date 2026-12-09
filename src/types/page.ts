@@ -1,5 +1,6 @@
 import type { ConsentPurpose, L25DataPurpose, L25DataPurposeEntry } from './compliance';
 import type { Form } from './form';
+import type { EventWhenFull } from './layout-options';
 import type { Layout, Theme } from './theme';
 import type { TiptapDocument } from './tiptap';
 
@@ -110,6 +111,11 @@ export type Page = {
   closes_at?: string | null;
   closed_message?: string | null;
   is_closed?: boolean;
+  /** Début et fin de l'événement en UTC, recopiés de `layout_options` ; `null` hors famille event. */
+  event_starts_at?: string | null;
+  event_ends_at?: string | null;
+  /** Jauge de l'événement, `null` sans `layout_options.capacity`. */
+  registration?: EventRegistration | null;
   delivery?: PageDelivery;
   intake_url?: string | null;
   intake_success_url?: string | null;
@@ -136,6 +142,36 @@ export type NewPage = Pick<
   | 'theme_id'
 > & { page_layout?: Layout; theme_snapshot?: Page['theme_snapshot']; blueprint?: string };
 
+/** Jauge d'un événement (`Page::eventRegistration`). Le mode test n'y compte pas. */
+export type EventRegistration = {
+  capacity: number;
+  registered: number;
+  waitlisted: number;
+  remaining: number;
+  is_full: boolean;
+  when_full: EventWhenFull;
+};
+
+/** Ce que la page publique dit de la jauge (`PublicPageResource::registration`). */
+export type PublicEventRegistration = Pick<EventRegistration, 'remaining' | 'is_full' | 'when_full'>;
+
+/** Rappel envoyé aux inscrit·es (`EventReminderController`). `sent_at` nul tant qu'il part. */
+export type EventReminder = {
+  id: number;
+  subject: string;
+  body: string;
+  sent_count: number;
+  skipped_count: number;
+  sent_at: string | null;
+  created_at: string;
+};
+
+/** Ligne de la liste de présence (`EventReminderController::attendance`). */
+export type AttendanceEntry = Pick<
+  PageSubmission,
+  'id' | 'first_name' | 'last_name' | 'email' | 'phone' | 'created_at'
+> & { waitlisted: boolean };
+
 /** Soumission renvoyée par `PageSubmissionResource`. */
 export type PageSubmission = {
   id: number;
@@ -154,6 +190,8 @@ export type PageSubmission = {
   };
   comments_count?: number;
   expires_at?: string | null;
+  /** Inscription prise une fois la jauge de l'événement atteinte. */
+  waitlisted?: boolean;
 };
 
 /** Charge utile d'une nouvelle soumission (`PageSubmissionController::store`). */

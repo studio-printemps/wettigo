@@ -1,5 +1,16 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { Layout, Page, PageFamily, PageStatus, PageSubmission, PinnedPage, Stats } from './index';
+import type {
+  AttendanceEntry,
+  EventRegistration,
+  Layout,
+  Page,
+  PageFamily,
+  PageStatus,
+  PageSubmission,
+  PinnedPage,
+  PublicEventRegistration,
+  Stats,
+} from './index';
 
 describe('contrat page', () => {
   it('exclut banner_image de Page et rend theme_name/form_name optionnels', () => {
@@ -24,5 +35,14 @@ describe('contrat page', () => {
     expectTypeOf<PageFamily>().toEqualTypeOf<
       'petition' | 'proposition' | 'candidate' | 'event' | 'survey' | 'form'
     >();
+  });
+
+  it('expose la jauge d’un événement, la liste d’attente et la liste de présence', () => {
+    expectTypeOf<Page['registration']>().toEqualTypeOf<EventRegistration | null | undefined>();
+    expectTypeOf<Page['event_starts_at']>().toEqualTypeOf<string | null | undefined>();
+    expectTypeOf<EventRegistration['when_full']>().toEqualTypeOf<'close' | 'waitlist'>();
+    expectTypeOf<keyof PublicEventRegistration>().toEqualTypeOf<'remaining' | 'is_full' | 'when_full'>();
+    expectTypeOf<PageSubmission['waitlisted']>().toEqualTypeOf<boolean | undefined>();
+    expectTypeOf<AttendanceEntry['waitlisted']>().toEqualTypeOf<boolean>();
   });
 });
