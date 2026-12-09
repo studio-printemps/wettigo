@@ -7,6 +7,7 @@ import type {
   PageFamily,
   PageStatus,
   PageSubmission,
+  PageTrend,
   PinnedPage,
   PublicEventRegistration,
   Stats,
@@ -44,5 +45,11 @@ describe('contrat page', () => {
     expectTypeOf<keyof PublicEventRegistration>().toEqualTypeOf<'remaining' | 'is_full' | 'when_full'>();
     expectTypeOf<PageSubmission['waitlisted']>().toEqualTypeOf<boolean | undefined>();
     expectTypeOf<AttendanceEntry['waitlisted']>().toEqualTypeOf<boolean>();
+  });
+
+  it('expose l’échéance datée et la tendance de la liste', () => {
+    expectTypeOf<Page['deadline_on']>().toEqualTypeOf<string | null | undefined>();
+    expectTypeOf<Page['trend']>().toEqualTypeOf<PageTrend | undefined>();
+    expectTypeOf<PageTrend['series']>().toEqualTypeOf<number[]>();
   });
 });
