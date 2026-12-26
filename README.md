@@ -25,7 +25,8 @@ Contrats d'API TypeScript et logique pure partagée de Massif : la forme des ré
 ```text
 wettigo/
 ├── package.json             # Exports : `./types` → src/types/index.ts, `./lib` → src/lib/index.ts
-├── src/lib/                 # Logique pure partagée (cadrage bannière et logo, largeurs, affichage layout, icônes)
+├── src/lib/                 # Logique pure partagée (cadrage bannière et logo, largeurs, affichage layout, icônes, style de thème)
+├── src/contract/            # Fichiers de cas rejoués par chaque dépôt (`theme-design-cases.json`)
 └── src/types/
     ├── index.ts             # Réexporte tous les domaines
     ├── api.ts               # Enveloppe JSON `APIResource<T>`
@@ -39,6 +40,8 @@ wettigo/
     ├── tiptap.ts            # Documents Tiptap (`TiptapDocument`, `TiptapNode`)
     └── user.ts              # Utilisateurs et invitations
 ```
+
+**Le contrat du style de thème (`design`) vit ici** : les styles et les réglages permis (`THEME_STYLES`, `THEME_DESIGN_OPTIONS`) et le validateur `checkThemeDesign` se lisent par `@studio-printemps/wettigo/lib`, et le fichier de cas valides et invalides par `@studio-printemps/wettigo/contract/theme-design-cases.json`. ungava et nemiscau importent les constantes et rejouent les cas dans leurs tests ; eastmain (PHP, `App\Rules\ThemeDesign`) rejoue le même fichier dans Pest. Un style ou un réglage se change ici d'abord, puis dans eastmain.
 
 Chaque domaine a son `*.spec.ts`, qui fige les points tranchés du contrat (ex. `Layout` sans `donation`, `Plan.is_featured` requis).
 

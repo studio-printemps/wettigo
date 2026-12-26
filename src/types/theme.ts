@@ -1,3 +1,5 @@
+import type { THEME_DESIGN_OPTIONS, THEME_DESIGN_VERSION, THEME_STYLES } from '../lib/themeDesign';
+
 /** Slugs de mise en page officiels côté eastmain (`App\Enums\Layout`). */
 export type Layout =
   | 'default'
@@ -18,36 +20,27 @@ export type Layout =
   | 'vitrine'
   | 'references';
 
-/** Styles de thème qu'ungava sait dessiner (`App\Enums\ThemeStyle`). */
-export type ThemeStyle =
-  | 'tapage'
-  | 'talon'
-  | 'tete-affiche'
-  | 'plein-cadre'
-  | 'courtepointe'
-  | 'decompte'
-  | 'registre'
-  | 'ralliement'
-  | 'intercalaire'
-  | 'terminus'
-  | 'affiche-entiere'
-  | 'classique';
+/** Styles de thème qu'ungava sait dessiner (`App\Enums\ThemeStyle`), dérivés de `THEME_STYLES` (`./lib`). */
+export type ThemeStyle = (typeof THEME_STYLES)[number];
+
+/** Une valeur permise d'un réglage, dérivée de `THEME_DESIGN_OPTIONS` (`./lib`). */
+type ThemeDesignChoice<K extends keyof typeof THEME_DESIGN_OPTIONS> = (typeof THEME_DESIGN_OPTIONS)[K][number];
 
 /** Réglages d'un style : seulement ce que l'organisation a changé, le reste suit le défaut du thème. */
 export type ThemeDesignOptions = {
   /** « Haut de page » : la couleur qui remplit l'ouverture. */
-  hero?: 'background' | 'primary' | 'accent';
+  hero?: ThemeDesignChoice<'hero'>;
   /** « Taille des titres » : calme, forte ou très grande. */
-  titleSize?: 'calm' | 'strong' | 'xl';
+  titleSize?: ThemeDesignChoice<'titleSize'>;
   /** « Style du formulaire » : carte, ouvert ou bloc. */
-  form?: 'card' | 'open' | 'block';
+  form?: ThemeDesignChoice<'form'>;
   /** « Bordures » : fines ou épaisses, pour le style « classique ». */
-  border?: 'thin' | 'thick';
+  border?: ThemeDesignChoice<'border'>;
 };
 
 /** Le style d'un thème et ses réglages (`App\Rules\ThemeDesign`). */
 export type ThemeDesign = {
-  version: 1;
+  version: typeof THEME_DESIGN_VERSION;
   style: ThemeStyle;
   options?: ThemeDesignOptions;
 };
