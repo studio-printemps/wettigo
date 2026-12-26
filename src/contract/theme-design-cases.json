@@ -1,0 +1,697 @@
+{
+  "$comment": "Cas partagés du style d'un thème (`design`). Chaque cas donne la valeur JSON telle qu'elle arrive, si elle est valide, et pour un refus : le code (`error`, celui de `theme.design.*` d'eastmain) et la raison. `null` et l'absence ne sont pas des cas : un thème sans style est valide, et c'est à l'appelant de le dire avant de valider. `1.0` n'y est pas non plus : JSON ne le distingue pas de `1`, qu'eastmain, lui, refuse. Chaque dépôt rejoue ce fichier : wettigo (`checkThemeDesign`), ungava et nemiscau (via `@studio-printemps/wettigo/lib`), eastmain (Pest).",
+  "version": 1,
+  "cases": [
+    {
+      "name": "style « tapage » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "style « talon » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "talon"
+      }
+    },
+    {
+      "name": "style « tete-affiche » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tete-affiche"
+      }
+    },
+    {
+      "name": "style « plein-cadre » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "plein-cadre"
+      }
+    },
+    {
+      "name": "style « courtepointe » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "courtepointe"
+      }
+    },
+    {
+      "name": "style « decompte » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "decompte"
+      }
+    },
+    {
+      "name": "style « registre » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "registre"
+      }
+    },
+    {
+      "name": "style « ralliement » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "ralliement"
+      }
+    },
+    {
+      "name": "style « intercalaire » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "intercalaire"
+      }
+    },
+    {
+      "name": "style « terminus » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "terminus"
+      }
+    },
+    {
+      "name": "style « affiche-entiere » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "affiche-entiere"
+      }
+    },
+    {
+      "name": "style « classique » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "classique"
+      }
+    },
+    {
+      "name": "réglage hero = background",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": "background"
+        }
+      }
+    },
+    {
+      "name": "réglage hero = primary",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": "primary"
+        }
+      }
+    },
+    {
+      "name": "réglage hero = accent",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": "accent"
+        }
+      }
+    },
+    {
+      "name": "réglage titleSize = calm",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "titleSize": "calm"
+        }
+      }
+    },
+    {
+      "name": "réglage titleSize = strong",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "titleSize": "strong"
+        }
+      }
+    },
+    {
+      "name": "réglage titleSize = xl",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "titleSize": "xl"
+        }
+      }
+    },
+    {
+      "name": "réglage form = card",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "form": "card"
+        }
+      }
+    },
+    {
+      "name": "réglage form = open",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "form": "open"
+        }
+      }
+    },
+    {
+      "name": "réglage form = block",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "form": "block"
+        }
+      }
+    },
+    {
+      "name": "réglage border = thin",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "classique",
+        "options": {
+          "border": "thin"
+        }
+      }
+    },
+    {
+      "name": "réglage border = thick",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "classique",
+        "options": {
+          "border": "thick"
+        }
+      }
+    },
+    {
+      "name": "tous les réglages ensemble",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "classique",
+        "options": {
+          "hero": "accent",
+          "titleSize": "xl",
+          "form": "block",
+          "border": "thick"
+        }
+      }
+    },
+    {
+      "name": "« border » sur tapage : un réglage connu que le style n'offre pas est accepté",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "border": "thick"
+        }
+      }
+    },
+    {
+      "name": "« hero » sur classique : idem",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "classique",
+        "options": {
+          "hero": "primary"
+        }
+      }
+    },
+    {
+      "name": "options : objet vide",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {}
+      }
+    },
+    {
+      "name": "options : liste vide (eastmain ne distingue pas [] de {})",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": []
+      }
+    },
+    {
+      "name": "options : null (eastmain lit « options ?? [] »)",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": null
+      }
+    },
+    {
+      "name": "clé en trop",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Une clé autre que version, style ou options est refusée.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "css": "x"
+      }
+    },
+    {
+      "name": "clé « Version » en majuscule",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Les clés sont sensibles à la casse.",
+      "design": {
+        "Version": 1,
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "options sous un autre nom",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Seuls version, style et options sont des clés permises.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "settings": {}
+      }
+    },
+    {
+      "name": "un texte",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Un style est un objet, pas un texte.",
+      "design": "tapage"
+    },
+    {
+      "name": "un nombre",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Un style est un objet, pas un nombre.",
+      "design": 0
+    },
+    {
+      "name": "vrai",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Un style est un objet, pas un booléen.",
+      "design": true
+    },
+    {
+      "name": "faux",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Un style est un objet, pas un booléen.",
+      "design": false
+    },
+    {
+      "name": "texte vide",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Un texte vide n'est pas un style.",
+      "design": ""
+    },
+    {
+      "name": "liste non vide",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Une liste a des clés numériques : aucune n'est permise.",
+      "design": [
+        1
+      ]
+    },
+    {
+      "name": "liste d'un style",
+      "valid": false,
+      "error": "invalid",
+      "reason": "Une liste de styles n'est pas un style.",
+      "design": [
+        {
+          "version": 1,
+          "style": "tapage"
+        }
+      ]
+    },
+    {
+      "name": "objet vide",
+      "valid": false,
+      "error": "version",
+      "reason": "Sans version, le style est refusé.",
+      "design": {}
+    },
+    {
+      "name": "liste vide",
+      "valid": false,
+      "error": "version",
+      "reason": "Une liste vide se lit comme un objet vide : la version manque.",
+      "design": []
+    },
+    {
+      "name": "version absente",
+      "valid": false,
+      "error": "version",
+      "reason": "La version est obligatoire.",
+      "design": {
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "version 2",
+      "valid": false,
+      "error": "version",
+      "reason": "Seule la version 1 existe.",
+      "design": {
+        "version": 2,
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "version 0",
+      "valid": false,
+      "error": "version",
+      "reason": "Seule la version 1 existe.",
+      "design": {
+        "version": 0,
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "version « 1 » en texte",
+      "valid": false,
+      "error": "version",
+      "reason": "La version est un nombre, strictement 1.",
+      "design": {
+        "version": "1",
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "version vraie",
+      "valid": false,
+      "error": "version",
+      "reason": "true n'est pas la version 1.",
+      "design": {
+        "version": true,
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "version nulle",
+      "valid": false,
+      "error": "version",
+      "reason": "null n'est pas la version 1.",
+      "design": {
+        "version": null,
+        "style": "tapage"
+      }
+    },
+    {
+      "name": "style absent",
+      "valid": false,
+      "error": "style",
+      "reason": "Le style est obligatoire.",
+      "design": {
+        "version": 1
+      }
+    },
+    {
+      "name": "style inconnu",
+      "valid": false,
+      "error": "style",
+      "reason": "« fanions » n'est pas un style.",
+      "design": {
+        "version": 1,
+        "style": "fanions"
+      }
+    },
+    {
+      "name": "style en majuscule",
+      "valid": false,
+      "error": "style",
+      "reason": "Les styles sont sensibles à la casse.",
+      "design": {
+        "version": 1,
+        "style": "Tapage"
+      }
+    },
+    {
+      "name": "style avec une espace",
+      "valid": false,
+      "error": "style",
+      "reason": "Aucune normalisation : « tapage » avec une espace ne passe pas.",
+      "design": {
+        "version": 1,
+        "style": "tapage "
+      }
+    },
+    {
+      "name": "style nul",
+      "valid": false,
+      "error": "style",
+      "reason": "null n'est pas un style.",
+      "design": {
+        "version": 1,
+        "style": null
+      }
+    },
+    {
+      "name": "style en nombre",
+      "valid": false,
+      "error": "style",
+      "reason": "Un style est un texte.",
+      "design": {
+        "version": 1,
+        "style": 1
+      }
+    },
+    {
+      "name": "style en liste",
+      "valid": false,
+      "error": "style",
+      "reason": "Un style est un texte, pas une liste.",
+      "design": {
+        "version": 1,
+        "style": [
+          "tapage"
+        ]
+      }
+    },
+    {
+      "name": "réglage inconnu",
+      "valid": false,
+      "error": "option",
+      "reason": "« ombre » n'est pas un réglage.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "ombre": "forte"
+        }
+      }
+    },
+    {
+      "name": "réglage en majuscule",
+      "valid": false,
+      "error": "option",
+      "reason": "Les réglages sont sensibles à la casse.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "Hero": "primary"
+        }
+      }
+    },
+    {
+      "name": "valeur inconnue de hero",
+      "valid": false,
+      "error": "option",
+      "reason": "« rouge » n'est pas une valeur de hero.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": "rouge"
+        }
+      }
+    },
+    {
+      "name": "valeur inconnue de border",
+      "valid": false,
+      "error": "option",
+      "reason": "« doubles » n'est pas une valeur de border.",
+      "design": {
+        "version": 1,
+        "style": "classique",
+        "options": {
+          "border": "doubles"
+        }
+      }
+    },
+    {
+      "name": "valeur en majuscule",
+      "valid": false,
+      "error": "option",
+      "reason": "Les valeurs sont sensibles à la casse.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": "Primary"
+        }
+      }
+    },
+    {
+      "name": "valeur nulle",
+      "valid": false,
+      "error": "option",
+      "reason": "Un réglage connu doit avoir une valeur de sa liste, pas null.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": null
+        }
+      }
+    },
+    {
+      "name": "valeur imbriquée",
+      "valid": false,
+      "error": "option",
+      "reason": "La valeur d'un réglage est un texte, pas une liste.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": [
+            "primary"
+          ]
+        }
+      }
+    },
+    {
+      "name": "valeur en nombre",
+      "valid": false,
+      "error": "option",
+      "reason": "La valeur d'un réglage est un texte.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "titleSize": 1
+        }
+      }
+    },
+    {
+      "name": "une valeur bonne et une mauvaise",
+      "valid": false,
+      "error": "option",
+      "reason": "Un seul réglage invalide refuse tout le style.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": {
+          "hero": "accent",
+          "form": "triangle"
+        }
+      }
+    },
+    {
+      "name": "options en texte",
+      "valid": false,
+      "error": "option",
+      "reason": "options est un objet, pas un texte.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": "hero"
+      }
+    },
+    {
+      "name": "options en nombre",
+      "valid": false,
+      "error": "option",
+      "reason": "options est un objet, pas un nombre.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": 3
+      }
+    },
+    {
+      "name": "options vrai",
+      "valid": false,
+      "error": "option",
+      "reason": "options est un objet, pas un booléen.",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": true
+      }
+    },
+    {
+      "name": "options : liste non vide",
+      "valid": false,
+      "error": "option",
+      "reason": "Une liste n'est pas un objet de réglages (ses clés sont des rangs).",
+      "design": {
+        "version": 1,
+        "style": "tapage",
+        "options": [
+          "primary"
+        ]
+      }
+    },
+    {
+      "name": "style inconnu et réglage inconnu : le style est signalé d'abord",
+      "valid": false,
+      "error": "style",
+      "reason": "eastmain vérifie le style avant les réglages et rend le premier refus.",
+      "design": {
+        "version": 1,
+        "style": "fanions",
+        "options": {
+          "ombre": "forte"
+        }
+      }
+    }
+  ]
+}
