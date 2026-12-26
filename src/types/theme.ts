@@ -30,7 +30,8 @@ export type ThemeStyle =
   | 'ralliement'
   | 'intercalaire'
   | 'terminus'
-  | 'affiche-entiere';
+  | 'affiche-entiere'
+  | 'classique';
 
 /** Réglages d'un style : seulement ce que l'organisation a changé, le reste suit le défaut du thème. */
 export type ThemeDesignOptions = {
@@ -40,6 +41,8 @@ export type ThemeDesignOptions = {
   titleSize?: 'calm' | 'strong' | 'xl';
   /** « Style du formulaire » : carte, ouvert ou bloc. */
   form?: 'card' | 'open' | 'block';
+  /** « Bordures » : fines ou épaisses, pour le style « classique ». */
+  border?: 'thin' | 'thick';
 };
 
 /** Le style d'un thème et ses réglages (`App\Rules\ThemeDesign`). */
