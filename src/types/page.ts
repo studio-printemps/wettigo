@@ -74,6 +74,7 @@ export type Page = {
     layout: Layout;
     css_variables: Theme['css_variables'];
     tailwind_classes: Theme['tailwind_classes'];
+    design?: Theme['design'];
   };
   form_name?: Form['name'];
   form_snapshot: {
