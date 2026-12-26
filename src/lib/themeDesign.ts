@@ -25,6 +25,14 @@ export const THEME_STYLES = [
   'terminus',
   'affiche-entiere',
   'classique',
+  'depliant',
+  'manchette',
+  'isoloir',
+  'marquise',
+  'babillard',
+  'macaron',
+  'accroche-porte',
+  'surimpression',
 ] as const;
 
 /** La seule version du contrat (`App\Rules\ThemeDesign::VERSION`). */
