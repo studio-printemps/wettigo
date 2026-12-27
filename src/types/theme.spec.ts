@@ -66,6 +66,14 @@ describe('contrat theme', () => {
       | 'terminus'
       | 'affiche-entiere'
       | 'classique'
+      | 'depliant'
+      | 'manchette'
+      | 'isoloir'
+      | 'marquise'
+      | 'babillard'
+      | 'macaron'
+      | 'accroche-porte'
+      | 'surimpression'
     >();
     expectTypeOf<ThemeDesignOptions>().toEqualTypeOf<{
       hero?: 'background' | 'primary' | 'accent';
