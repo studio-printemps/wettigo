@@ -25,7 +25,7 @@ Contrats d'API TypeScript et logique pure partagée de Massif : la forme des ré
 ```text
 wettigo/
 ├── package.json             # Exports : `./types` → src/types/index.ts, `./lib` → src/lib/index.ts
-├── src/lib/                 # Logique pure partagée (cadrage bannière et logo, largeurs, affichage layout, icônes, style de thème)
+├── src/lib/                 # Logique pure partagée (cadrage bannière et logo, largeurs, affichage layout, icônes, style de thème, colonne d'un champ d'identité)
 ├── src/contract/            # Fichiers de cas rejoués par chaque dépôt (`theme-design-cases.json`)
 └── src/types/
     ├── index.ts             # Réexporte tous les domaines
@@ -42,6 +42,8 @@ wettigo/
 ```
 
 **Le contrat du style de thème (`design`) vit ici** : les styles et les réglages permis (`THEME_STYLES`, `THEME_DESIGN_OPTIONS`) et le validateur `checkThemeDesign` se lisent par `@studio-printemps/wettigo/lib`, et le fichier de cas valides et invalides par `@studio-printemps/wettigo/contract/theme-design-cases.json`. ungava et nemiscau importent les constantes et rejouent les cas dans leurs tests ; eastmain (PHP, `App\Rules\ThemeDesign`) rejoue le même fichier dans Pest. Un style ou un réglage se change ici d'abord, puis dans eastmain.
+
+**Les champs d'identité sont des types** : `first_name`, `last_name`, `email`, `phone` et `postal_code` (`IdentityField`, dans l'union `FormField`). Le type dit la colonne de la soumission ou de la fiche de contact et la validation à appliquer. `columnOf(field)` (`@studio-printemps/wettigo/lib`) rend cette colonne : le type d'abord, à défaut l'ancien `maps_to` (`@deprecated`, lu le temps de la transition). Les quatre dépôts passent par cette règle, jamais par un test direct de `maps_to`.
 
 Chaque domaine a son `*.spec.ts`, qui fige les points tranchés du contrat (ex. `Layout` sans `donation`, `Plan.is_featured` requis).
 
