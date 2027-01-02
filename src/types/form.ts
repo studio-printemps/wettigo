@@ -32,7 +32,13 @@ export type FormElement = {
   width?: FieldWidth;
 };
 
-/** Annotation sémantique d'un champ vers les colonnes du contact/soumission. */
+/**
+ * Annotation sémantique d'un champ texte vers les colonnes du contact/soumission.
+ *
+ * @deprecated Hérité : la colonne se dit désormais par le **type** du champ
+ * (`IdentityField`). `maps_to` reste accepté en lecture le temps de la transition ;
+ * `columnOf` (`@studio-printemps/wettigo/lib`) lit le type d'abord, puis lui.
+ */
 export type SemanticField = 'first_name' | 'last_name' | 'email' | 'phone' | 'postal_code';
 
 /** Base d'une question de formulaire (`description` peut être `string` sur d'anciens formulaires). */
@@ -49,8 +55,26 @@ export type TextField = QuestionElement & {
   label: string;
   required?: boolean;
   default_value?: string;
+  /** @deprecated Dire la colonne par le type du champ (`IdentityField`). */
   maps_to?: SemanticField;
   format?: TextFormat | null;
+  min_length?: number | null;
+  max_length?: number | null;
+};
+
+/** Les types de champ d'identité : chacun remplit une colonne du même nom de la soumission ou du contact. */
+export type IdentityFieldType = 'first_name' | 'last_name' | 'email' | 'phone' | 'postal_code';
+
+/**
+ * Champ d'identité (prénom, nom, courriel, téléphone, code postal). Le type porte la colonne et la
+ * validation (courriel, téléphone, code postal), si bien qu'il n'a ni `format` ni `maps_to`.
+ * Le type `email` reprend le littéral historique : il absorbe `maps_to: 'email'` et `format: 'email'`.
+ */
+export type IdentityField = QuestionElement & {
+  type: IdentityFieldType;
+  label: string;
+  required?: boolean;
+  default_value?: string;
   min_length?: number | null;
   max_length?: number | null;
 };
@@ -134,6 +158,7 @@ export type RatingField = QuestionElement & {
 /** Union de tous les types de champs d'un formulaire. */
 export type FormField =
   | TextField
+  | IdentityField
   | ChoiceField
   | CheckboxField
   | SwitchField

@@ -99,6 +99,70 @@
       }
     },
     {
+      "name": "style « depliant » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "depliant"
+      }
+    },
+    {
+      "name": "style « manchette » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "manchette"
+      }
+    },
+    {
+      "name": "style « isoloir » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "isoloir"
+      }
+    },
+    {
+      "name": "style « marquise » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "marquise"
+      }
+    },
+    {
+      "name": "style « babillard » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "babillard"
+      }
+    },
+    {
+      "name": "style « macaron » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "macaron"
+      }
+    },
+    {
+      "name": "style « accroche-porte » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "accroche-porte"
+      }
+    },
+    {
+      "name": "style « surimpression » sans réglage",
+      "valid": true,
+      "design": {
+        "version": 1,
+        "style": "surimpression"
+      }
+    },
+    {
       "name": "réglage hero = background",
       "valid": true,
       "design": {
