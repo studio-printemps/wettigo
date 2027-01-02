@@ -62,3 +62,17 @@ export type PropositionLayoutOptions = {
   conclusion?: TiptapDocument | null;
   show_momentum?: boolean;
 };
+
+/** Une somme suggérée sur une page de don : en dollars entiers, avec ce qu'elle permet de faire. */
+export type DonationAmount = {
+  value: number;
+  impact?: string;
+};
+
+/** Options de mise en page du don (`donation`). Don mensuel et frais couverts : offerts si absents. */
+export type DonationLayoutOptions = {
+  cause_name?: string;
+  amounts?: DonationAmount[];
+  allow_monthly?: boolean;
+  allow_fee_cover?: boolean;
+};

@@ -18,7 +18,8 @@ export type Layout =
   | 'tribune'
   | 'dossier'
   | 'vitrine'
-  | 'references';
+  | 'references'
+  | 'donation';
 
 /** Styles de thème qu'ungava sait dessiner (`App\Enums\ThemeStyle`), dérivés de `THEME_STYLES` (`./lib`). */
 export type ThemeStyle = (typeof THEME_STYLES)[number];
