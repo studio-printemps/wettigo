@@ -12,8 +12,8 @@ import type {
 } from './index';
 
 describe('contrat theme', () => {
-  it('exclut donation de Layout (17 valeurs eastmain)', () => {
-    expectTypeOf<'donation'>().not.toExtend<Layout>();
+  it('reprend les 18 valeurs d’eastmain, don compris', () => {
+    expectTypeOf<'donation'>().toExtend<Layout>();
     expectTypeOf<'tract'>().toExtend<Layout>();
   });
 
@@ -66,6 +66,14 @@ describe('contrat theme', () => {
       | 'terminus'
       | 'affiche-entiere'
       | 'classique'
+      | 'depliant'
+      | 'manchette'
+      | 'isoloir'
+      | 'marquise'
+      | 'babillard'
+      | 'macaron'
+      | 'accroche-porte'
+      | 'surimpression'
     >();
     expectTypeOf<ThemeDesignOptions>().toEqualTypeOf<{
       hero?: 'background' | 'primary' | 'accent';
